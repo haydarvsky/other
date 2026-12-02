@@ -358,6 +358,12 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 16px
 #toast{top:auto;bottom:26px;transform:translate(-50%,30px)}
 .opts:not(.one) .opt:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:520px){.gtitle h2{font-size:35px}.gtitle p{font-size:19px}}
+.hero h1{margin-bottom:2px}
+.hero .tag{margin-top:0}
+.welcome{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.welcome .hi{font-size:32px;font-weight:800;line-height:1.4;color:var(--plum-d);text-wrap:balance}
+.welcome .go{display:inline-block;background:linear-gradient(135deg,var(--rose),var(--plum));color:#fff;border-radius:30px;padding:2px 20px 4px;font-size:22px;font-weight:700;line-height:1.7;box-shadow:0 4px 0 rgba(74,35,80,.3)}
+@media (max-width:520px){.welcome .hi{font-size:27px}.welcome .go{font-size:19px;padding-inline:16px}}
 </style>
 </head>
 <body>
@@ -645,8 +651,11 @@ function home() {
   app.innerHTML = `
     <section class="hero">${scene()}<div class="fly">${bfly()}</div>
       <h1>ألعاب نور يوسف</h1>
-      <p>أهلًا بكِ يا نور! اختاري درسَكِ وابدئي المغامرة</p>
       <span class="tag">لغتي الجميلة • الصف الخامس</span>
+      <div class="welcome">
+        <span class="hi">أهلًا بكم يا أصدقاء..</span>
+        <span class="go">اختاروا الدرسَ وابدؤوا المغامرة</span>
+      </div>
     </section>
     <div class="facts">
       <div class="fact"><b data-n="${nSt}">٠</b><small>محطّة لعب</small></div>
