@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألعاب نور يوسف</title>
+<style>
+@font-face{font-family:'Sakkal Saad';src:url('fonts/SakkalSaad-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Sakkal Saad';src:url('fonts/SakkalSaad-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Sakkal Saad';src:url('fonts/SakkalSaad-Extrabold.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{
+  --rose:#E2558B; --rose-d:#C13D72; --rose-l:#FFD6E6;
+  --plum:#7B3F8C; --plum-d:#4A2350; --lav:#EADCFB; --lav-d:#B99AE6;
+  --peach:#FFB38A; --mint:#7FD3BC; --mint-d:#3FA88C; --gold:#FFC94A;
+  --cream:#FFF8FB; --wrong:#F08A8A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:'Sakkal Saad',serif; color:var(--plum-d);
+  font-size:24px; line-height:1.7;
+  background:linear-gradient(160deg,#FFE3EF 0%,#F6E3FF 50%,#E3F0FF 100%) fixed;
+  min-height:100vh; overflow-x:hidden;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;font-size:inherit}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaty{position:absolute;opacity:.55;animation:floatUp linear infinite}
+@keyframes floatUp{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;background:rgba(255,248,251,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--rose-l)}
+.brand{font-weight:800;font-size:28px;color:var(--rose);display:flex;align-items:center;gap:8px}
+.iconbtn{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--rose-l);display:grid;place-items:center;font-size:22px}
+.iconbtn:active{transform:translateY(2px);box-shadow:none}
+.score{font-weight:700;background:#fff;border-radius:30px;padding:2px 14px;box-shadow:0 3px 0 var(--rose-l);font-size:22px}
+
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 16px 60px}
+
+/* ---------- home ---------- */
+.hero{text-align:center;margin:10px 0 22px}
+.hero .crown{font-size:58px;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.hero h1{margin:0;font-size:58px;font-weight:800;line-height:1.3;
+  background:linear-gradient(90deg,var(--rose),var(--plum));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:4px 0 0;font-size:26px;color:var(--plum)}
+.hero .tag{display:inline-block;font-size:20px;margin-top:10px;background:#fff;border-radius:30px;padding:2px 18px;font-weight:700;color:var(--rose-d);box-shadow:0 3px 0 var(--rose-l)}
+.lessons{display:grid;gap:18px}
+.lesson{position:relative;display:flex;align-items:center;gap:16px;text-align:right;width:100%;
+  padding:22px 22px;border-radius:30px;color:#fff;overflow:hidden;
+  box-shadow:0 8px 0 rgba(0,0,0,.12),0 14px 30px rgba(123,63,140,.25);transition:transform .15s}
+.lesson:hover{transform:translateY(-3px)}
+.lesson:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.lesson.a{background:linear-gradient(135deg,#F06CA0,#C13D72)}
+.lesson.b{background:linear-gradient(135deg,#A77BDB,#7B3F8C)}
+.lesson .ic{flex:none;width:86px;height:86px;border-radius:24px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:46px}
+.lesson h2{margin:0;font-size:40px;font-weight:800;line-height:1.2}
+.lesson .sub{font-size:22px;opacity:.95}
+.lesson .stars{font-size:20px;margin-top:4px;letter-spacing:2px}
+.lesson::after{content:"";position:absolute;left:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
+.foot{text-align:center;margin-top:26px;color:var(--plum);font-size:20px;opacity:.8}
+
+/* ---------- map ---------- */
+.gtitle{text-align:center;margin:4px 0 14px}
+.gtitle h2{margin:0;font-size:44px;font-weight:800;color:var(--rose-d);line-height:1.3}
+.gtitle p{margin:0;font-size:22px;color:var(--plum)}
+.path{display:grid;gap:14px}
+.st{display:flex;align-items:center;gap:14px;background:#fff;border-radius:24px;padding:12px 16px;text-align:right;width:100%;
+  box-shadow:0 5px 0 var(--lav)}
+.st:nth-child(even){margin-right:28px;width:calc(100% - 28px)}
+.st:active{transform:translateY(3px);box-shadow:0 2px 0 var(--lav)}
+.st .num{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:30px;color:#fff;
+  background:linear-gradient(135deg,var(--rose),var(--plum))}
+.st.done .num{background:linear-gradient(135deg,var(--mint),var(--mint-d))}
+.st .t{font-weight:700;font-size:25px;line-height:1.35}
+.st .s{font-size:19px;color:#9a6aa6}
+.st .stars{margin-right:auto;font-size:22px;white-space:nowrap}
+
+/* ---------- question ---------- */
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bar{flex:1;height:16px;border-radius:20px;background:#fff;overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.05)}
+.bar i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--peach),var(--rose));transition:width .5s}
+.prog .n{font-weight:700;font-size:20px;color:var(--plum)}
+.sthead{text-align:center;font-weight:800;color:var(--plum);font-size:26px;margin-bottom:4px}
+.card{background:#fff;border-radius:30px;padding:22px 20px 24px;box-shadow:0 8px 0 var(--lav),0 16px 34px rgba(123,63,140,.15);position:relative}
+.ask{text-align:center;font-weight:700;color:var(--rose-d);font-size:24px;margin-bottom:8px}
+.ask .chip{display:inline-block;background:var(--rose);color:#fff;border-radius:20px;padding:0 14px;margin:0 4px}
+.sentence{text-align:center;font-size:40px;font-weight:700;line-height:1.8;margin:6px 0 14px}
+.target{border-bottom:4px solid var(--rose);padding:0 4px;color:var(--rose-d)}
+.target.blank{display:inline-block;width:110px;height:1.1em;vertical-align:-.15em;border-bottom:4px dashed var(--lav-d);margin:0 4px}
+.target.filled{color:var(--mint-d);border-bottom-color:var(--mint);border-bottom-style:solid;animation:pop .45s}
+.note{text-align:center;font-size:21px;color:#9a6aa6;margin-top:-6px;margin-bottom:12px}
+.opts{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.opts.one{grid-template-columns:1fr}
+.opt{background:var(--cream);border:3px solid var(--lav);border-radius:20px;padding:10px 12px;font-size:28px;font-weight:700;line-height:1.5;
+  box-shadow:0 4px 0 var(--lav);transition:transform .1s}
+.opts.one .opt{font-size:23px;text-align:right;padding:10px 16px}
+.opt:hover:not(:disabled){border-color:var(--rose)}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.opt.ok{background:#E3F8F1;border-color:var(--mint);color:#1f6e58;box-shadow:0 4px 0 var(--mint)}
+.opt.no{background:#FFECEC;border-color:var(--wrong);color:#b44;opacity:.75}
+.opt:disabled{cursor:default}
+.explain{margin-top:16px;background:linear-gradient(135deg,#FFF3D6,#FFE7F0);border-radius:20px;padding:12px 16px;font-size:22px;line-height:1.6;display:none}
+.explain.show{display:block;animation:pop .35s}
+.explain b{color:var(--rose-d)}
+.nextwrap{text-align:center;margin-top:18px;display:none}
+.nextwrap.show{display:block}
+.big{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--rose),var(--plum));color:#fff;
+  font-weight:800;font-size:28px;padding:8px 34px;border-radius:40px;box-shadow:0 6px 0 var(--plum-d)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--plum-d)}
+.big.soft{background:#fff;color:var(--plum);box-shadow:0 6px 0 var(--lav)}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+
+/* tap words */
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px 0 6px}
+.w{position:relative;font-size:38px;font-weight:700;background:var(--cream);border:3px solid var(--lav);border-radius:18px;padding:4px 16px 4px;box-shadow:0 4px 0 var(--lav);min-width:80px}
+.w.punct{background:none;border:0;box-shadow:none;padding:4px 0;min-width:0;cursor:default}
+.w.done{border-color:var(--mint);background:#E3F8F1;box-shadow:0 4px 0 var(--mint);cursor:default}
+.w .lbl{position:absolute;bottom:-34px;right:50%;transform:translateX(50%);white-space:nowrap;font-size:20px;font-weight:700;color:#fff;border-radius:12px;padding:0 10px;line-height:1.6;animation:pop .35s}
+.w.done{margin-bottom:32px}
+.tapask{text-align:center;font-size:26px;font-weight:700;margin-top:4px}
+.tapask .chip{display:inline-block;color:#fff;border-radius:20px;padding:0 16px}
+
+/* order */
+.from{text-align:center;font-size:30px;font-weight:700;color:var(--plum)}
+.from span{background:var(--lav);border-radius:14px;padding:0 14px}
+.arrow{text-align:center;font-size:30px;color:var(--rose);line-height:1}
+.slots{min-height:74px;border:3px dashed var(--lav-d);border-radius:20px;margin:10px 0 14px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:8px}
+.slots:empty::before{content:"اضغطي على الكلمات لترتيب الجملة هنا";color:#b9a0c7;font-size:21px}
+.pool{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.tile{font-size:32px;font-weight:700;background:#fff;border:3px solid var(--peach);border-radius:16px;padding:2px 18px;box-shadow:0 4px 0 var(--peach)}
+.slots .tile{border-color:var(--rose);box-shadow:0 4px 0 var(--rose)}
+.slots.ok .tile{border-color:var(--mint);box-shadow:0 4px 0 var(--mint);background:#E3F8F1}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1.7fr;gap:12px}
+.mcol{display:grid;gap:10px;align-content:start}
+.mi{background:var(--cream);border:3px solid var(--lav);border-radius:18px;padding:6px 10px;font-size:22px;font-weight:700;line-height:1.45;box-shadow:0 4px 0 var(--lav)}
+.mcol.v .mi{font-size:32px}
+.mi.sel{border-color:var(--rose);background:var(--rose-l)}
+.mi.lock{cursor:default;color:#fff;border-color:transparent}
+
+/* end */
+.end{text-align:center}
+.bigstars{font-size:70px;letter-spacing:6px;margin:6px 0}
+.bigstars span{display:inline-block;animation:pop .5s both;filter:drop-shadow(0 4px 0 rgba(0,0,0,.08))}
+.bigstars span.off{filter:grayscale(1);opacity:.3}
+.end h2{margin:0;font-size:46px;font-weight:800;color:var(--rose-d);line-height:1.3}
+.end p{font-size:25px;margin:6px 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* certificate */
+.cert{background:#fff;border-radius:34px;padding:26px 20px;text-align:center;position:relative;
+  border:6px double var(--rose);box-shadow:0 10px 0 var(--lav),0 20px 40px rgba(123,63,140,.2)}
+.cert .ribbon{font-size:64px}
+.cert h2{margin:0;font-size:52px;font-weight:800;color:var(--plum);line-height:1.2}
+.cert .name{font-size:64px;font-weight:800;line-height:1.3;margin:6px 0;
+  background:linear-gradient(90deg,var(--rose),var(--plum));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cert p{font-size:26px;margin:6px 0}
+
+#toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-30px);opacity:0;z-index:30;pointer-events:none;
+  background:#fff;border-radius:30px;padding:8px 26px;font-size:28px;font-weight:800;box-shadow:0 10px 30px rgba(123,63,140,.25);
+  transition:all .3s;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.good{color:var(--mint-d);border:3px solid var(--mint)}
+#toast.bad{color:var(--rose-d);border:3px solid var(--rose-l)}
+.confetti{position:fixed;top:-40px;z-index:40;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+
+@media (max-width:520px){
+  body{font-size:22px}
+  .hero h1{font-size:48px}
+  .lesson{padding:18px}
+  .lesson h2{font-size:34px}
+  .lesson .ic{width:70px;height:70px;font-size:38px}
+  .sentence{font-size:34px}
+  .w{font-size:31px;padding:3px 12px}
+  .opt{font-size:25px}
+  .opts.one .opt{font-size:21px}
+  .match{grid-template-columns:1fr 1.9fr}
+  .mi{font-size:19px}
+  .mcol.v .mi{font-size:27px}
+  .st:nth-child(even){margin-right:14px;width:calc(100% - 14px)}
+  .brand{font-size:24px}
+}
+
+/* ===================== v2: رسومات وحركة وإنفوجرافيك ===================== */
+#app>*{animation:enter .5s cubic-bezier(.2,.8,.2,1) both}
+#app>*:nth-child(2){animation-delay:.08s}#app>*:nth-child(3){animation-delay:.16s}#app>*:nth-child(4){animation-delay:.24s}#app>*:nth-child(5){animation-delay:.32s}
+@keyframes enter{from{opacity:0;transform:translateY(26px) scale(.97)}}
+@keyframes fadein{to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bfly{width:44px;height:auto;overflow:visible;display:block}
+.wing{transform-origin:50px 40px;animation:flap .3s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.28)}}
+.star{width:1em;height:1em;fill:#E7DAF0;vertical-align:-.14em}
+.star.on{fill:var(--gold);filter:drop-shadow(0 2px 0 #E0A21E)}
+.iconbtn svg{width:24px;height:24px;fill:none;stroke:var(--rose-d);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.brand .bfly{width:34px}
+.floaty svg{display:block;width:100%;height:100%}
+.confetti svg{display:block;width:100%;height:100%}
+
+/* hero */
+.hero{position:relative;border-radius:34px;overflow:hidden;margin:0 0 14px;padding:20px 16px 104px;text-align:center;
+  box-shadow:0 8px 0 var(--lav),0 16px 34px rgba(123,63,140,.18)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero h1,.hero p,.hero .tag{position:relative}
+.hero p{color:var(--plum-d);font-weight:700}
+.rays{transform-origin:330px 46px;animation:spin 26s linear infinite}
+.cloud{animation:drift 16s ease-in-out infinite alternate}
+.cloud.c2{animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translateX(-46px)}}
+.sway{animation:sway 2.8s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.fly{position:absolute;width:52px;left:6%;top:58%;animation:flyabout 12s ease-in-out infinite}
+@keyframes flyabout{0%,100%{left:6%;top:60%;transform:rotate(10deg)}25%{left:26%;top:8%;transform:rotate(-8deg)}50%{left:80%;top:40%;transform:rotate(12deg)}75%{left:54%;top:68%;transform:rotate(-6deg)}}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.fact{background:#fff;border-radius:22px;padding:6px 6px 8px;text-align:center;box-shadow:0 5px 0 var(--lav)}
+.fact b{display:block;font-size:40px;font-weight:800;line-height:1.25;color:var(--rose-d)}
+.fact:nth-child(2) b{color:var(--plum)}.fact:nth-child(3) b{color:#D9951A}
+.fact small{display:block;font-size:18px;line-height:1.3;color:var(--plum)}
+
+.lesson{align-items:stretch;padding:16px;gap:14px}
+.lesson .art{flex:none;width:92px;border-radius:24px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.lesson .art svg{width:68px}
+.lesson .art .fl{animation:bob 3s ease-in-out infinite}
+.lesson .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.lesson .h{font-size:38px;font-weight:800;line-height:1.3}
+.lesson .sub{font-size:20px;line-height:1.4}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pills span{background:rgba(255,255,255,.24);border-radius:14px;padding:0 10px;font-size:19px;font-weight:700;line-height:1.5;animation:pop .5s both}
+.lp{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;white-space:nowrap}
+.lbar{flex:1;height:10px;border-radius:10px;background:rgba(255,255,255,.3);overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--gold);border-radius:10px;transition:width 1.1s .35s cubic-bezier(.2,.8,.2,1)}
+
+/* map */
+.maphead{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:8px 14px;box-shadow:0 5px 0 var(--lav);margin-bottom:10px;font-weight:700;font-size:21px;white-space:nowrap}
+.maphead .lbar{background:var(--lav)}
+.maphead .lbar i{background:linear-gradient(90deg,var(--peach),var(--rose))}
+.rulebtn{background:var(--plum);color:#fff;border-radius:18px;padding:0 14px;font-weight:700;font-size:20px;line-height:1.7}
+.map{position:relative;padding:34px 0 6px}
+.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trail .tb{fill:none;stroke:#fff;stroke-width:20;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s ease-out forwards}
+.trail .td{fill:none;stroke:var(--rose);stroke-width:4;stroke-dasharray:2 13;stroke-linecap:round;opacity:0;animation:fadein .6s 1.1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.row{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:8px 4%;text-align:right;animation:enter .5s both}
+.row.alt{flex-direction:row-reverse}
+.node{position:relative;flex:none;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--rose),var(--plum));border:5px solid #fff;box-shadow:0 6px 0 rgba(123,63,140,.25)}
+.node svg.ck{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.row.done .node{background:linear-gradient(135deg,var(--mint),var(--mint-d))}
+.row.cur .node{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,85,139,.55),0 6px 0 rgba(123,63,140,.25)}100%{box-shadow:0 0 0 20px rgba(226,85,139,0),0 6px 0 rgba(123,63,140,.25)}}
+.node .bfly{position:absolute;top:-36px;left:50%;margin-left:-22px;animation:bob 2s ease-in-out infinite}
+.lab{flex:1;min-width:0;background:#fff;border-radius:22px;padding:8px 14px;box-shadow:0 5px 0 var(--lav);transition:transform .12s}
+.row:active .lab{transform:translateY(3px)}
+.lab .t{display:block;font-weight:700;font-size:23px;line-height:1.35}
+.lab .s{display:block;font-size:18px;color:#9a6aa6;line-height:1.4}
+.lab .stars{display:block;font-size:22px;line-height:1.3}
+
+/* question */
+.sthead .pill{display:inline-block;background:var(--plum);color:#fff;border-radius:16px;padding:0 12px;font-size:18px;vertical-align:middle;margin-inline-end:4px}
+.prog{margin-top:22px}
+.bar{position:relative;overflow:visible}
+.bar .bfly{position:absolute;top:-24px;width:38px;inset-inline-start:calc(var(--p)*1% - 19px);transition:inset-inline-start .6s cubic-bezier(.2,.8,.2,1)}
+.opt{animation:enter .4s both}.opt:nth-child(2){animation-delay:.07s}.opt:nth-child(3){animation-delay:.14s}.opt:nth-child(4){animation-delay:.21s}
+.w,.tile,.mi{animation:pop .4s both}
+.w:nth-child(2),.tile:nth-child(2),.mi:nth-child(2){animation-delay:.08s}.w:nth-child(3),.tile:nth-child(3),.mi:nth-child(3){animation-delay:.16s}
+.mi:nth-child(4){animation-delay:.24s}.mi:nth-child(5){animation-delay:.32s}
+.opt.ok{animation:okpulse .5s}
+@keyframes okpulse{40%{transform:scale(1.06)}}
+
+/* infographic */
+.info{padding:16px 12px 18px}
+.vchips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.vchip{display:grid;justify-items:center;gap:2px;padding:8px 2px 4px;border-radius:18px;background:var(--cream);border:3px solid var(--lav);font-size:22px;line-height:1.4;transition:.25s}
+.vchip.sel{background:var(--c);border-color:var(--c);color:#fff;transform:translateY(-5px);box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.vic{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;transition:.25s}
+.vic svg{width:28px;height:28px}
+.vchip.sel .vic{background:#fff;color:var(--c)}
+.stage{display:flex;justify-content:center;align-items:stretch;gap:8px;min-height:118px;padding:8px 0;perspective:600px}
+.blk{flex:1 1 0;min-width:0;border-radius:20px;padding:8px 6px;color:#fff;text-align:center;display:grid;align-content:center;justify-items:center;gap:4px;
+  transition:all .6s cubic-bezier(.3,1.4,.5,1)}
+.blk b{font-size:32px;font-weight:800;line-height:1.5;white-space:nowrap}
+.blk small{font-size:17px;font-weight:700;line-height:1.35;background:rgba(255,255,255,.25);border-radius:12px;padding:1px 8px}
+.blk.verb{background:var(--rose);flex-grow:0;padding-inline:0;opacity:0;transform:translateY(-70px) rotate(-14deg);overflow:hidden;margin-inline-end:-8px}
+.stage.on .blk.verb{flex-grow:1;padding-inline:6px;opacity:1;transform:none;margin:0}
+.blk.ism,.blk.khb{background:var(--plum)}
+.stage.on .blk.khb{background:var(--mint-d)}
+.blk.flip{animation:flip .5s}
+@keyframes flip{50%{transform:rotateX(90deg)}}
+.meaning{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;font-size:21px;font-weight:700;line-height:1.45;text-align:center;
+  background:var(--cream);border-radius:18px;padding:6px 12px;margin:8px 0 12px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps3 div{border-radius:18px;padding:8px 6px;font-size:18px;line-height:1.45;text-align:center;font-weight:700;color:#fff;animation:pop .5s both}
+.steps3 div:nth-child(2){animation-delay:.15s}.steps3 div:nth-child(3){animation-delay:.3s}
+.schips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
+.schip{border-radius:18px;background:var(--cream);border:3px solid var(--lav);font-size:24px;font-weight:700;padding:2px 6px;transition:.25s}
+.schip.sel{background:var(--rose-l);border-color:var(--rose)}
+.pz{display:flex;justify-content:center;padding:16px 0 8px;min-height:130px}
+.pc{position:relative;flex:0 1 46%;border-radius:20px;padding:8px;color:#fff;text-align:center;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .5s}
+.pc b{display:block;font-size:36px;font-weight:800;line-height:1.5;white-space:nowrap}
+.pc small{display:inline-block;font-size:17px;font-weight:700;line-height:1.4;background:rgba(255,255,255,.25);border-radius:12px;padding:0 10px}
+.pc.m{background:var(--rose);z-index:2}
+.pc.m::after{content:"";position:absolute;left:-16px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--rose)}
+.pc.k{background:var(--plum)}
+.pz.apart .pc.m{transform:translateX(22px) rotate(4deg)}
+.pz.apart .pc.k{transform:translateX(-22px) rotate(-4deg)}
+.pz.nok .pc.k{transform:translate(-26px,36px) rotate(-16deg);opacity:.22}
+.agree{text-align:center;margin:4px 0 10px}
+.agree span{display:inline-block;background:var(--mint-d);color:#fff;border-radius:18px;padding:2px 16px;font-size:20px;font-weight:700;animation:pop .45s both}
+.agree span.warn{background:var(--rose-d)}
+.ghost{display:block;margin:0 auto 12px;background:#fff;border:3px dashed var(--lav-d);border-radius:18px;padding:0 16px;font-size:20px;font-weight:700;color:var(--plum)}
+.rules{display:grid;gap:8px}
+.rule{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:16px;padding:6px 12px;font-size:20px;line-height:1.5;animation:enter .5s both}
+.rule:nth-child(2){animation-delay:.1s}.rule:nth-child(3){animation-delay:.2s}.rule:nth-child(4){animation-delay:.3s}
+.rule i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.btns.gap{margin-top:18px}
+
+/* end */
+.e-stars{display:flex;justify-content:center;align-items:flex-end;gap:10px;font-size:62px;height:92px;line-height:1}
+.e-stars span{animation:starin .7s cubic-bezier(.3,1.6,.5,1) both}
+.e-stars span:nth-child(2){font-size:80px;padding-bottom:12px}
+@keyframes starin{from{opacity:0;transform:scale(0) rotate(-200deg)}}
+.ring{position:relative;width:168px;margin:6px auto}
+.ring svg{display:block;transform:rotate(-90deg)}
+.rbg{fill:none;stroke:var(--lav);stroke-width:12}
+.rfg{fill:none;stroke:var(--rose);stroke-width:12;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.4s ease-out .5s}
+.rnum{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rnum b{font-size:44px;font-weight:800;line-height:1.15;color:var(--rose-d)}
+.rnum small{font-size:16px;line-height:1.3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
+.stats div{background:var(--cream);border-radius:18px;padding:6px 4px}
+.stats b{display:block;font-size:30px;font-weight:800;line-height:1.3;color:var(--plum)}
+.stats small{display:block;font-size:16px;line-height:1.35}
+.cert .medal{width:96px;margin:0 auto;display:block;animation:bob 2.4s ease-in-out infinite}
+.cert .cbf{position:absolute;top:18px;width:46px}
+.cert .cbf.a{right:22px;transform:rotate(14deg)}.cert .cbf.b{left:22px;transform:rotate(-14deg)}
+.cert .cstars{font-size:40px;font-weight:800;margin:6px 0}
+
+@media (max-width:520px){
+  .hero{padding-bottom:92px}
+  .fact b{font-size:34px}.fact small{font-size:16px}
+  .lesson .art{width:74px}.lesson .art svg{width:54px}
+  .lesson .h{font-size:31px}.lesson .sub{font-size:18px}.pills span{font-size:17px}
+  .node{width:66px;height:66px;font-size:30px}
+  .lab .t{font-size:21px}.lab .s{font-size:16px}
+  .vchip{font-size:19px}.vic{width:38px;height:38px}.vic svg{width:24px;height:24px}
+  .blk b{font-size:26px}.blk small{font-size:15px;padding:1px 5px}
+  .pc b{font-size:29px}.pc small{font-size:15px}
+  .steps3 div{font-size:16px}.schip{font-size:21px}.rule{font-size:18px}
+  .maphead{font-size:18px}.rulebtn{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+#toast{top:auto;bottom:26px;transform:translate(-50%,30px)}
+.opts:not(.one) .opt:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:520px){.gtitle h2{font-size:35px}.gtitle p{font-size:19px}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<header class="topbar">
+  <button class="iconbtn" id="homeBtn" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية"></button>
+  <div class="brand" id="brand">ألعاب نور يوسف</div>
+  <button class="iconbtn" id="soundBtn" title="الصوت" aria-label="الصوت"></button>
+</header>
+<main id="app"></main>
+<div id="toast"></div>
+
+<script>
+/* =================== المحتوى (من أسئلة المنهج) =================== */
+const GAMES = {
+  mubtada: {
+    title: 'المُبتدأُ والخبرُ', icon: '🌷', cls: 'a',
+    sub: 'رحلةُ الزهرةِ في حديقةِ الجملةِ الاسميّة',
+    stations: [
+      { title: 'أكتشفُ المبتدأَ والخبرَ', sub: 'أعيّنُ المبتدأَ والخبرَ في كلِّ جملة', type: 'tap',
+        items: [
+          { words: ['الأُسْرَةُ','سَعيدَةٌ','.'], steps: [['المبتدأ',0],['الخبر',1]] },
+          { words: ['الأُمُّ','عَطوفَةٌ','.'], steps: [['المبتدأ',0],['الخبر',1]] },
+          { words: ['الأَبُ','رَحيمٌ','.'], steps: [['المبتدأ',0],['الخبر',1]] },
+          { words: ['البِنْتُ','مُؤَدَّبَةٌ','.'], steps: [['المبتدأ',0],['الخبر',1]] },
+          { words: ['الوَلَدُ','مُطيعٌ','.'], steps: [['المبتدأ',0],['الخبر',1]] },
+          { words: ['الحَيُّ','هادِئٌ','.'], steps: [['المبتدأ',0],['الخبر',1]] },
+          { words: ['الاحْتِرامُ','مُتَبادَلٌ','.'], steps: [['المبتدأ',0],['الخبر',1]] },
+        ]},
+      { title: 'أختارُ المبتدأَ المناسبَ', sub: 'المبتدأُ يطابقُ الخبرَ في النوع', type: 'mcq',
+        ask: 'اختاري مبتدأً مناسبًا مكانَ النقط',
+        items: [
+          { text: '{} مُرَتَّبٌ.', opts: ['الفَصْلُ','الغُرْفَةُ','الحَديقَةُ'], ans: 'الفَصْلُ', why: 'الخبرُ <b>مُرَتَّبٌ</b> مذكّرٌ، فنختارُ مبتدأً مذكّرًا: <b>الفصلُ مرتّبٌ</b>.' },
+          { text: '{} مُضاءَةٌ بالأَنْوارِ.', opts: ['الغُرْفَةُ','البَيْتُ','المِصْباحُ'], ans: 'الغُرْفَةُ', why: 'الخبرُ <b>مُضاءَةٌ</b> مؤنّثٌ، فالمبتدأُ مؤنّثٌ: <b>الغرفةُ مضاءةٌ بالأنوار</b>.' },
+          { text: '{} مَليئَةٌ بالأَشْجارِ.', opts: ['الحَديقَةُ','الشّارِعُ','البُسْتانُ'], ans: 'الحَديقَةُ', why: 'الخبرُ <b>مَليئَةٌ</b> مؤنّثٌ، فنقولُ: <b>الحديقةُ مليئةٌ بالأشجار</b>.' },
+          { text: '{} مَصْنوعٌ مِنَ الخَشَبِ.', opts: ['الكُرْسِيُّ','الطّاوِلَةُ','النّافِذَةُ'], ans: 'الكُرْسِيُّ', why: 'الخبرُ <b>مَصْنوعٌ</b> مذكّرٌ، فنقولُ: <b>الكرسيُّ مصنوعٌ من الخشب</b>.' },
+          { text: '{} قَريبَةٌ مِنْ مَنْزِلِنا.', opts: ['المَدْرَسَةُ','المَلْعَبُ','المَسْجِدُ'], ans: 'المَدْرَسَةُ', why: 'الخبرُ <b>قَريبَةٌ</b> مؤنّثٌ، فنقولُ: <b>المدرسةُ قريبةٌ من منزلنا</b>.' },
+        ]},
+      { title: 'أختارُ الخبرَ المناسبَ', sub: 'الخبرُ مرفوعٌ ويطابقُ المبتدأ', type: 'mcq',
+        ask: 'اختاري خبرًا مناسبًا مضبوطًا بالشكل',
+        items: [
+          { text: 'الشّارِعُ {} بالسَّيّاراتِ.', opts: ['مُزْدَحِمٌ','مُزْدَحِمَةٌ','مُزْدَحِمًا'], ans: 'مُزْدَحِمٌ', why: 'المبتدأُ <b>الشارعُ</b> مذكّرٌ، والخبرُ مرفوعٌ بالضمّة: <b>مُزدحِمٌ</b>.' },
+          { text: 'السَّيّارَةُ {}.', opts: ['سَريعَةٌ','سَريعٌ','سَريعَةً'], ans: 'سَريعَةٌ', why: 'المبتدأُ <b>السيّارةُ</b> مؤنّثٌ، والخبرُ مرفوعٌ: <b>سريعةٌ</b>.' },
+          { text: 'الشَّجَرَةُ {}.', opts: ['مُثْمِرَةٌ','مُثْمِرٌ','مُثْمِرَةً'], ans: 'مُثْمِرَةٌ', why: 'المبتدأُ <b>الشجرةُ</b> مؤنّثٌ، والخبرُ مرفوعٌ بالضمّة: <b>مُثمرةٌ</b>.' },
+          { text: 'العامِلُ {} في عَمَلِهِ.', opts: ['مُجْتَهِدٌ','مُجْتَهِدَةٌ','مُجْتَهِدًا'], ans: 'مُجْتَهِدٌ', why: 'المبتدأُ <b>العاملُ</b> مذكّرٌ، والخبرُ مرفوعٌ: <b>مجتهدٌ</b>.' },
+          { text: 'السَّماءُ {}.', opts: ['صافِيَةٌ','صافِيَةً','صافٍ'], ans: 'صافِيَةٌ', why: 'المبتدأُ <b>السماءُ</b> مؤنّثٌ، والخبرُ مرفوعٌ: <b>صافيةٌ</b>.' },
+        ]},
+      { title: 'أضبطُ ما تحتَهُ خطٌّ', sub: 'أختارُ الحركةَ الصحيحةَ وأعرفُ السببَ', type: 'mcq',
+        ask: 'اختاري الضبطَ الصحيحَ للكلمة التي تحتها خطّ',
+        items: [
+          { text: '{الوطن} عَزيزٌ على أَبْنائِهِ.', opts: ['الوَطَنُ','الوَطَنَ','الوَطَنِ'], ans: 'الوَطَنُ', why: 'مضمومةٌ لأنّها <b>مبتدأٌ مرفوعٌ</b>.' },
+          { text: 'يُوَفِّرُ {الوطن} الرَّخاءَ لأَبْنائِهِ.', opts: ['الوَطَنُ','الوَطَنَ','الوَطَنِ'], ans: 'الوَطَنُ', why: 'مضمومةٌ لأنّها <b>فاعلٌ مرفوعٌ</b> (هو الذي يوفّر).' },
+          { text: 'يَحْمي الجُنْدِيُّ {الوطن}.', opts: ['الوَطَنَ','الوَطَنُ','الوَطَنِ'], ans: 'الوَطَنَ', why: 'مفتوحةٌ لأنّها <b>مفعولٌ به منصوبٌ</b> (وقع عليه فعلُ الحماية).' },
+          { text: '{العلم} مُرَفْرِفٌ.', opts: ['العَلَمُ','العَلَمَ','العَلَمِ'], ans: 'العَلَمُ', why: 'مضمومةٌ لأنّها <b>مبتدأٌ مرفوعٌ</b>.' },
+          { text: 'يُرَفْرِفُ {العلم} على وِزاراتِ المَمْلَكَةِ.', opts: ['العَلَمُ','العَلَمَ','العَلَمِ'], ans: 'العَلَمُ', why: 'مضمومةٌ لأنّها <b>فاعلٌ مرفوعٌ</b>.' },
+          { text: 'حَيّا التَّلاميذُ {العلم}.', opts: ['العَلَمَ','العَلَمُ','العَلَمِ'], ans: 'العَلَمَ', why: 'مفتوحةٌ لأنّها <b>مفعولٌ به منصوبٌ</b>.' },
+        ]},
+      { title: 'أحوّلُ كما في المثال', sub: 'إخلاصُ المواطنِ ← المواطنُ مُخلِصٌ', type: 'order',
+        items: [
+          { from: 'مَهارَةُ الطَّبيبِ', ans: ['الطَّبيبُ','ماهِرٌ'], extra: ['ماهِرَةٌ'] },
+          { from: 'شَجاعَةُ الجُنْدِيِّ', ans: ['الجُنْدِيُّ','شُجاعٌ'], extra: ['شُجاعًا'] },
+          { from: 'ذَكاءُ العالِمِ', ans: ['العالِمُ','ذَكِيٌّ'], extra: ['ذَكِيَّةٌ'] },
+          { from: 'وَفاءُ الصَّديقِ', ans: ['الصَّديقُ','وَفِيٌّ'], extra: ['الصَّديقَ'] },
+        ]},
+      { title: 'أُعرِبُ كالأميرات', sub: 'أختارُ الإعرابَ الصحيح', type: 'mcq', one: true,
+        items: [
+          { text: '{القِراءَةُ} مُفيدَةٌ.', opts: ['مبتدأٌ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرُ المبتدأ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','مبتدأٌ منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره'], ans: 0 },
+          { text: 'القِراءَةُ {مُفيدَةٌ}.', opts: ['خبرُ المبتدأ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','مبتدأٌ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرٌ منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره'], ans: 0 },
+          { text: '{الوَطَنُ} عَزيزٌ.', opts: ['مبتدأٌ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','فاعلٌ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرُ المبتدأ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره'], ans: 0 },
+          { text: 'الوَطَنُ {عَزيزٌ}.', opts: ['خبرُ المبتدأ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','مبتدأٌ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','مفعولٌ به منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره'], ans: 0 },
+          { text: '{الصّادِقُ} مَحْبوبٌ.', opts: ['مبتدأٌ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرُ المبتدأ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','مبتدأٌ مجرورٌ، وعلامةُ جرِّه الكسرةُ الظاهرةُ على آخره'], ans: 0 },
+          { text: 'الصّادِقُ {مَحْبوبٌ}.', opts: ['خبرُ المبتدأ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرٌ منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره','مبتدأٌ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره'], ans: 0 },
+        ]},
+      { title: 'أستنتجُ القاعدةَ', sub: 'صحٌّ أم خطأ؟', type: 'mcq', ask: 'هل العبارةُ صحيحةٌ أم خاطئة؟', keep: true,
+        items: [
+          { text: 'المبتدأُ هو الاسمُ المرفوعُ الذي تبدأُ به الجملةُ.', opts: ['✔ صحيحة','✘ خاطئة'], ans: 0, why: 'أحسنتِ! <b>المبتدأُ</b> اسمٌ مرفوعٌ تبدأُ به الجملةُ الاسميّة.' },
+          { text: 'الخبرُ اسمٌ منصوبٌ دائمًا.', opts: ['✔ صحيحة','✘ خاطئة'], ans: 1, why: 'الخبرُ في الجملة الاسميّة <b>مرفوعٌ</b> مثلُ المبتدأ.' },
+          { text: 'الخبرُ هو الاسمُ الذي نُخبرُ به عن المبتدأ، وبه يتمُّ معنى الجملة.', opts: ['✔ صحيحة','✘ خاطئة'], ans: 0, why: 'نعم، الخبرُ يُكمِلُ المعنى: الحيُّ <b>هادئٌ</b>.' },
+          { text: 'المبتدأُ والخبرُ يُرفعانِ بالضمّةِ الظاهرة.', opts: ['✔ صحيحة','✘ خاطئة'], ans: 0, why: 'صحيح: <b>المحبّةُ عميقةٌ</b>.' },
+          { text: 'لا يُشترطُ أن يطابقَ الخبرُ المبتدأَ في النوعِ والعدد.', opts: ['✔ صحيحة','✘ خاطئة'], ans: 1, why: 'الخبرُ <b>يطابقُ</b> المبتدأَ في النوعِ والعدد: البنتُ مؤدّبةٌ، الولدُ مطيعٌ.' },
+        ]},
+    ]
+  },
+
+  nasikha: {
+    title: 'الأفعالُ النّاسخةُ', icon: '🦋', cls: 'b',
+    sub: 'رحلةُ الفراشةِ مع كانَ وأخواتِها',
+    stations: [
+      { title: 'أتعرّفُ معانيَ الأفعال', sub: 'أصِلُ كلَّ فعلٍ بمعناه', type: 'match',
+        items: [
+          { pairs: [['كانَ','حدوثُ الفعلِ في الزمنِ الماضي'],['صارَ','التحوّلُ من حالٍ إلى حال'],['أَصْبَحَ','حدوثُ الفعلِ في الصباح'],['أَمْسى','حدوثُ الفعلِ في المساء'],['لَيْسَ','النفي']] },
+        ]},
+      { title: 'أعيّنُ الفعلَ الناسخَ', sub: 'والفعلَ واسمَه وخبرَه', type: 'tap',
+        items: [
+          { words: ['كانَتِ','الرِّحْلَةُ','مُمْتِعَةً','.'], steps: [['الفعل الناسخ',0],['اسمه',1],['خبره',2]] },
+          { words: ['صارَ','البَحْرُ','هادِئًا','.'], steps: [['الفعل الناسخ',0],['اسمه',1],['خبره',2]] },
+          { words: ['أَمْسى','الجَوُّ','جَميلًا','.'], steps: [['الفعل الناسخ',0],['اسمه',1],['خبره',2]] },
+          { words: ['لَيْسَ','الهَواءُ','بارِدًا','.'], steps: [['الفعل الناسخ',0],['اسمه',1],['خبره',2]] },
+          { words: ['أَصْبَحَ','الزَّرْعُ','نَدِيًّا','.'], steps: [['الفعل الناسخ',0],['اسمه',1],['خبره',2]] },
+        ]},
+      { title: 'أُدخلُ الفعلَ الناسخَ', sub: 'ماذا يحدثُ لحركةِ الخبر؟', type: 'mcq', one: true, ask: 'أدخلي الفعلَ الناسخَ: أيُّ جملةٍ صحيحة؟',
+        items: [
+          { text: 'الجَوُّ غائِمٌ ← (أَصْبَحَ)', opts: ['أَصْبَحَ الجَوُّ غائِمًا.','أَصْبَحَ الجَوُّ غائِمٌ.','أَصْبَحَ الجَوَّ غائِمًا.'], ans: 0, why: 'الفعلُ الناسخُ يبقي المبتدأَ مرفوعًا (اسمه) و<b>ينصبُ الخبرَ</b>: غائمًا.' },
+          { text: 'الرِّياحُ شَديدَةٌ ← (صارَ)', opts: ['صارَتِ الرِّياحُ شَديدَةً.','صارَتِ الرِّياحُ شَديدَةٌ.','صارَ الرِّياحَ شَديدَةً.'], ans: 0, why: 'الخبرُ صار منصوبًا: <b>شديدةً</b>.' },
+          { text: 'الطَّقْسُ جَميلٌ ← (كانَ)', opts: ['كانَ الطَّقْسُ جَميلًا.','كانَ الطَّقْسَ جَميلٌ.','كانَ الطَّقْسُ جَميلٌ.'], ans: 0, why: '<b>كانَ</b> ترفعُ اسمَها (الطقسُ) وتنصبُ خبرَها (جميلًا).' },
+          { text: 'السَّماءُ صافِيَةٌ ← (أَمْسى)', opts: ['أَمْسَتِ السَّماءُ صافِيَةً.','أَمْسَتِ السَّماءَ صافِيَةٌ.','أَمْسَتِ السَّماءُ صافِيَةٌ.'], ans: 0, why: 'الخبرُ منصوبٌ بالفتحة: <b>صافيةً</b>.' },
+          { text: 'الوَقْتُ مُناسِبٌ ← (لَيْسَ)', opts: ['لَيْسَ الوَقْتُ مُناسِبًا.','لَيْسَ الوَقْتُ مُناسِبٌ.','لَيْسَ الوَقْتَ مُناسِبًا.'], ans: 0, why: '<b>ليسَ</b> فعلٌ ناسخٌ للنفي ينصبُ الخبرَ: مناسبًا.' },
+        ]},
+      { title: 'أُكملُ بالفعلِ المناسب', sub: 'حسبَ المعنى بين القوسين', type: 'mcq',
+        ask: 'اختاري الفعلَ الناسخَ المعبّرَ عن المعنى',
+        items: [
+          { text: '{} البَدْرُ مُنيرًا.', note: '(حدوثُ الفعلِ في المساء)', opts: ['أَمْسى','أَصْبَحَ','صارَ','لَيْسَ'], ans: 'أَمْسى', why: '<b>أمسى</b> تدلُّ على حدوثِ الفعلِ في المساء.' },
+          { text: '{} المَطَرُ غَزيرًا.', note: '(حدوثُ الفعلِ في الصباح)', opts: ['أَصْبَحَ','أَمْسى','كانَ','لَيْسَ'], ans: 'أَصْبَحَ', why: '<b>أصبحَ</b> تدلُّ على حدوثِ الفعلِ في الصباح.' },
+          { text: '{} السَّفَرُ مُمْتِعًا.', note: '(التحوّل)', opts: ['صارَ','كانَ','أَمْسى','لَيْسَ'], ans: 'صارَ', why: '<b>صارَ</b> تدلُّ على التحوّلِ من حالٍ إلى حال.' },
+          { text: '{} مَوْسِمُ الحَجِّ قَريبًا.', note: '(النفي)', opts: ['لَيْسَ','صارَ','أَصْبَحَ','كانَ'], ans: 'لَيْسَ', why: '<b>ليسَ</b> للنفي.' },
+          { text: '{} الشَّمْسُ مُشْرِقَةً.', note: '(حدوثُ الفعلِ في الماضي)', opts: ['كانَتِ','لَيْسَتِ','أَمْسَتِ','صارَتِ'], ans: 'كانَتِ', why: '<b>كانَ</b> لحدوثِ الفعلِ في الماضي، وأُضيفت التاءُ لأنّ الشمسَ مؤنّثة.' },
+        ]},
+      { title: 'أضعُ خبرًا مناسبًا', sub: 'خبرُ الفعلِ الناسخِ منصوب', type: 'mcq',
+        ask: 'اختاري الخبرَ المناسبَ المضبوطَ بالشكل',
+        items: [
+          { text: 'لَيْسَ المَطَرُ {}.', opts: ['غَزيرًا','غَزيرٌ','غَزيرَةً'], ans: 'غَزيرًا', why: 'خبرُ <b>ليسَ</b> منصوبٌ، والمطرُ مذكّر: <b>غزيرًا</b>.' },
+          { text: 'كانَ السَّفَرُ مِنَ البَحْرَيْنِ بَرًّا {}.', opts: ['مُمْتِعًا','مُمْتِعٌ','مُمْتِعَةً'], ans: 'مُمْتِعًا', why: 'خبرُ <b>كانَ</b> منصوبٌ: <b>ممتعًا</b>.' },
+          { text: 'صارَتْ وَسائِلُ المُواصَلاتِ {}.', opts: ['مُتَطَوِّرَةً','مُتَطَوِّرَةٌ','مُتَطَوِّرًا'], ans: 'مُتَطَوِّرَةً', why: 'خبرُ <b>صارَ</b> منصوبٌ بالفتحة: <b>متطوّرةً</b>.' },
+          { text: 'أَمْسَتِ النُّجومُ {}.', opts: ['لامِعَةً','لامِعَةٌ','لامِعًا'], ans: 'لامِعَةً', why: 'خبرُ <b>أمسى</b> منصوبٌ: <b>لامعةً</b>.' },
+          { text: 'أَصْبَحَ المُسافِرُ {}.', opts: ['نَشيطًا','نَشيطٌ','نَشيطَةً'], ans: 'نَشيطًا', why: 'خبرُ <b>أصبحَ</b> منصوبٌ: <b>نشيطًا</b>.' },
+        ]},
+      { title: 'أحذفُ الفعلَ الناسخ', sub: 'وأغيّرُ ما يلزم', type: 'mcq', one: true,
+        ask: 'احذفي الفعلَ الناسخَ: أيُّ جملةٍ صحيحة؟',
+        items: [
+          { text: 'صارَتِ الشَّجَرَةُ مُثْمِرَةً.', opts: ['الشَّجَرَةُ مُثْمِرَةٌ.','الشَّجَرَةُ مُثْمِرَةً.','الشَّجَرَةَ مُثْمِرَةٌ.'], ans: 0, why: 'بعد حذفِ الفعلِ الناسخِ يعودُ الخبرُ <b>مرفوعًا</b>: مثمرةٌ.' },
+          { text: 'كانَ الماءُ وَفيرًا.', opts: ['الماءُ وَفيرٌ.','الماءُ وَفيرًا.','الماءَ وَفيرٌ.'], ans: 0, why: 'يعودُ الخبرُ مرفوعًا: <b>وفيرٌ</b>.' },
+          { text: 'أَمْسى المَسْجِدُ مُزْدَحِمًا بالمُصَلّينَ.', opts: ['المَسْجِدُ مُزْدَحِمٌ بالمُصَلّينَ.','المَسْجِدُ مُزْدَحِمًا بالمُصَلّينَ.','المَسْجِدَ مُزْدَحِمٌ بالمُصَلّينَ.'], ans: 0, why: 'يعودُ الخبرُ مرفوعًا: <b>مزدحمٌ</b>.' },
+          { text: 'أَصْبَحَ وُصولُ الطّائِرَةِ قَريبًا.', opts: ['وُصولُ الطّائِرَةِ قَريبٌ.','وُصولُ الطّائِرَةِ قَريبًا.','وُصولَ الطّائِرَةِ قَريبٌ.'], ans: 0, why: 'يعودُ الخبرُ مرفوعًا: <b>قريبٌ</b>.' },
+          { text: 'لَيْسَ الحَرُّ شَديدًا.', opts: ['الحَرُّ شَديدٌ.','الحَرُّ شَديدًا.','الحَرَّ شَديدٌ.'], ans: 0, why: 'المبتدأُ والخبرُ مرفوعان: <b>الحرُّ شديدٌ</b>.' },
+        ]},
+      { title: 'أحوّلُ إلى المضارع', sub: 'هل يمكنُ تحويلُ كلِّ فعلٍ ناسخ؟', type: 'mcq', one: true,
+        ask: 'اختاري التحويلَ الصحيحَ إلى المضارع',
+        items: [
+          { text: 'صارَتِ الرُّطوبَةُ عالِيَةً في اللَّيْلِ.', opts: ['تَصيرُ الرُّطوبَةُ عالِيَةً في اللَّيْلِ.','تَصيرُ الرُّطوبَةُ عالِيَةٌ في اللَّيْلِ.','يَصيرُ الرُّطوبَةَ عالِيَةً في اللَّيْلِ.'], ans: 0, why: 'مضارعُ صارَ: <b>يصيرُ / تصيرُ</b>، ويبقى الخبرُ منصوبًا.' },
+          { text: 'لَيْسَتِ الثِّمارُ ناضِجَةً.', opts: ['لا يمكنُ تحويلُه؛ لأنّ (ليسَ) ليس لها مضارع','تَلِيسُ الثِّمارُ ناضِجَةً.','يَلْيَسُ الثِّمارُ ناضِجَةً.'], ans: 0, why: 'انتبهي! <b>ليسَ</b> فعلٌ جامدٌ لا يأتي منه مضارع.' },
+          { text: 'كانَتِ الرِّحْلَةُ مَعَ الأَصْدِقاءِ مُمْتِعَةً.', opts: ['تَكونُ الرِّحْلَةُ مَعَ الأَصْدِقاءِ مُمْتِعَةً.','تَكونُ الرِّحْلَةُ مَعَ الأَصْدِقاءِ مُمْتِعَةٌ.','يَكونُ الرِّحْلَةَ مَعَ الأَصْدِقاءِ مُمْتِعَةً.'], ans: 0, why: 'مضارعُ كانَ: <b>يكونُ / تكونُ</b>.' },
+          { text: 'أَمْسى المُسافِرُ مُسْتَعِدًّا.', opts: ['يُمْسي المُسافِرُ مُسْتَعِدًّا.','يُمْسي المُسافِرُ مُسْتَعِدٌّ.','تُمْسي المُسافِرَ مُسْتَعِدًّا.'], ans: 0, why: 'مضارعُ أمسى: <b>يُمسي</b>.' },
+          { text: 'أَصْبَحَ الطَّلُّ كَثيفًا.', opts: ['يُصْبِحُ الطَّلُّ كَثيفًا.','يُصْبِحُ الطَّلُّ كَثيفٌ.','يُصْبِحُ الطَّلَّ كَثيفًا.'], ans: 0, why: 'مضارعُ أصبحَ: <b>يُصبحُ</b>، والخبرُ منصوب.' },
+        ]},
+      { title: 'أُعرِبُ كالأميرات', sub: 'أختارُ الإعرابَ الصحيح', type: 'mcq', one: true,
+        items: [
+          { text: '{يُصْبِحُ} العُصْفورُ مُغَرِّدًا.', opts: ['فعلٌ مضارعٌ ناسخٌ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','فعلٌ ماضٍ ناسخٌ مبنيٌّ على الفتح','اسمُ يُصبحُ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره'], ans: 0 },
+          { text: 'يُصْبِحُ {العُصْفورُ} مُغَرِّدًا.', opts: ['اسمُ يُصبحُ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرُ يُصبحُ منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره','مبتدأٌ منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره'], ans: 0 },
+          { text: 'يُصْبِحُ العُصْفورُ {مُغَرِّدًا}.', opts: ['خبرُ يُصبحُ منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره','اسمُ يُصبحُ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرٌ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره'], ans: 0 },
+          { text: '{صارَ} الماءُ ثَلْجًا.', opts: ['فعلٌ ماضٍ ناسخٌ، يرفعُ المبتدأَ (اسمه) وينصبُ الخبرَ (خبره)','فعلٌ مضارعٌ ناسخٌ مرفوعٌ','حرفُ نفي'], ans: 0 },
+          { text: 'صارَ {الماءُ} ثَلْجًا.', opts: ['اسمُ صارَ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرُ صارَ منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره','مبتدأٌ مرفوعٌ، وخبرُه ثلجًا'], ans: 0 },
+          { text: 'صارَ الماءُ {ثَلْجًا}.', opts: ['خبرُ صارَ منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره','اسمُ صارَ مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','مفعولٌ به منصوبٌ، وعلامةُ نصبِه الفتحة'], ans: 0 },
+          { text: 'أَمْسى {البَحْرُ} مُضْطَرِبًا.', opts: ['اسمُ أمسى مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرُ أمسى منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره','فاعلٌ مرفوعٌ، وعلامةُ رفعِه الضمّة'], ans: 0 },
+          { text: 'أَمْسى البَحْرُ {مُضْطَرِبًا}.', opts: ['خبرُ أمسى منصوبٌ، وعلامةُ نصبِه الفتحةُ الظاهرةُ على آخره','اسمُ أمسى مرفوعٌ، وعلامةُ رفعِه الضمّةُ الظاهرةُ على آخره','خبرُ المبتدأ مرفوعٌ، وعلامةُ رفعِه الضمّة'], ans: 0 },
+        ]},
+    ]
+  }
+};
+
+/* =================== أدوات =================== */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const GOOD = ['أحسنتِ يا نور! 🌸','رائعة يا بطلة! 💖','مبدعة! ✨','إجابة ذكيّة 🦋','ممتازة، استمري! 🌷','يا سلام عليكِ 👑','نجمة الصف! ⭐','عبقريّة صغيرة 💎'];
+const BAD = ['قريبة! حاولي مرة أخرى 💪','لا بأس، فكّري ثانيةً 🌼','ركّزي قليلًا يا نور 💭','أنتِ تقدرين! 🌈'];
+const COLORS = ['#E2558B','#7B3F8C','#3FA88C','#F08A5D','#A77BDB'];
+
+const STORE = 'noor-yousef-games-v1';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} };
+const starsOf = (g, i) => (saved[g] && saved[g][i]) || 0;
+
+/* ---------- الصوت ---------- */
+let soundOn = true, actx = null;
+function tone(freqs, dur = .14, type = 'sine', gap = .09, vol = .18) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * gap;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + dur + .2);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + .25);
+    });
+  } catch (e) {}
+}
+const sGood = () => tone([659, 784, 1047], .14, 'triangle');
+const sBad = () => tone([330, 262], .16, 'sine', .12, .12);
+const sTap = () => tone([880], .05, 'sine', 0, .08);
+const sWin = () => tone([523, 659, 784, 1047, 1319, 1568], .18, 'triangle', .11);
+$('#soundBtn').onclick = () => { soundOn = !soundOn; $('#soundBtn').innerHTML = ICO[soundOn ? 'snd' : 'mute']; };
+$('#homeBtn').onclick = () => home();
+
+/* ---------- تأثيرات ---------- */
+let toastT;
+function toast(msg, good) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'show ' + (good ? 'good' : 'bad');
+  clearTimeout(toastT); toastT = setTimeout(() => t.className = '', 1500);
+}
+function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+/* =================== الرسومات =================== */
+const WING = `<g class="wing"><path d="M50 40C32 4 4 6 8 30c2 14 22 16 42 10z" fill="#F06CA0"/><path d="M50 40C34 50 14 54 20 68c6 10 25-2 30-28z" fill="#A77BDB"/><circle cx="22" cy="24" r="5" fill="#fff" opacity=".75"/><circle cx="29" cy="58" r="3" fill="#fff" opacity=".6"/></g>`;
+const bfly = (cls = '') => `<svg class="bfly ${cls}" viewBox="0 0 100 80" aria-hidden="true">${WING}<g transform="translate(100 0) scale(-1 1)">${WING}</g><ellipse cx="50" cy="42" rx="3.4" ry="15" fill="#4A2350"/><path d="M50 29q-5-12-10-14M50 29q5-12 10-14" stroke="#4A2350" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const star = on => `<svg class="star ${on ? 'on' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>`;
+const stars3 = n => [0, 1, 2].map(i => star(i < n)).join('');
+const flower = (x, y, h, c, d = 0) => `<g class="sway" style="transform-origin:${x}px ${y}px;animation-delay:${d}s"><path d="M${x} ${y}V${y - h}" stroke="#3FA88C" stroke-width="3" stroke-linecap="round"/><path d="M${x} ${y - h / 2}q10-8 16-2q-8 6-16 2z" fill="#7FD3BC"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${x}" cy="${y - h - 8}" r="6.5" fill="${c}" transform="rotate(${a} ${x} ${y - h})"/>`).join('')}<circle cx="${x}" cy="${y - h}" r="5" fill="#FFC94A"/></g>`;
+const bigFlower = `<svg class="fl" viewBox="0 0 60 60" aria-hidden="true">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="30" cy="13" rx="8.5" ry="12" fill="#fff" opacity=".92" transform="rotate(${a} 30 30)"/>`).join('')}<circle cx="30" cy="30" r="8" fill="#FFC94A"/></svg>`;
+const scene = () => `<svg class="scene" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9E8"/><stop offset="1" stop-color="#F4E6FF"/></linearGradient></defs>
+  <rect width="400" height="200" fill="url(#sky)"/>
+  <g class="rays">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M330 14v-9" stroke="#FFC94A" stroke-width="4" stroke-linecap="round" transform="rotate(${a} 330 46)"/>`).join('')}</g>
+  <circle cx="330" cy="46" r="22" fill="#FFC94A"/><circle cx="330" cy="46" r="15" fill="#FFDD7A"/>
+  <g class="cloud"><ellipse cx="90" cy="40" rx="30" ry="12" fill="#fff"/><ellipse cx="72" cy="34" rx="16" ry="12" fill="#fff"/><ellipse cx="102" cy="30" rx="18" ry="14" fill="#fff"/></g>
+  <g class="cloud c2" opacity=".8"><ellipse cx="230" cy="24" rx="22" ry="8" fill="#fff"/><ellipse cx="240" cy="18" rx="13" ry="9" fill="#fff"/></g>
+  <path d="M0 168Q100 122 200 158T400 146V200H0z" fill="#CDEFE3"/>
+  <path d="M0 186Q120 150 240 178T400 170V200H0z" fill="#A5E0CD"/>
+  ${flower(40, 192, 34, '#F06CA0')}${flower(84, 196, 22, '#A77BDB', .5)}${flower(150, 198, 30, '#FFB38A', 1)}${flower(238, 196, 24, '#F06CA0', .3)}${flower(300, 194, 36, '#A77BDB', .8)}${flower(362, 190, 26, '#FFB38A', 1.3)}
+</svg>`;
+const I = (p, a = '') => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" ${a} aria-hidden="true">${p}</svg>`;
+const ICO = {
+  past: I('<circle cx="26" cy="25" r="14"/><path d="M26 16v9l6 4"/><path d="M5 16l5 6 6-5"/>'),
+  change: I('<path d="M11 13c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="currentColor" stroke="none"/><path d="M21 25h7m-3-3 3 3-3 3"/><rect x="32" y="18" width="12" height="12" rx="2"/>'),
+  sun: I('<path d="M10 33a14 14 0 0 1 28 0z" fill="currentColor"/><path d="M4 39h40M24 8v6M9 15l4 4M39 15l-4 4"/>'),
+  moon: I('<path d="M29 7a17 17 0 1 0 12 25A14 14 0 0 1 29 7z" fill="currentColor"/><path d="M39 9v5M36.500 11.500h5" stroke-width="2.4"/>'),
+  no: I('<circle cx="24" cy="24" r="15"/><path d="M13.500 13.500l21 21"/>'),
+  home: I('<path d="M7 22L24 8l17 14"/><path d="M12 20v19h24V20"/><path d="M20 39V28h8v11"/>'),
+  snd: I('<path d="M8 19v10h7l9 8V11l-9 8z"/><path d="M31 18a9 9 0 0 1 0 12M36 13a16 16 0 0 1 0 22"/>'),
+  mute: I('<path d="M8 19v10h7l9 8V11l-9 8z"/><path d="M32 19l10 10M42 19L32 29"/>'),
+  check: '<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>',
+};
+const SHAPES = ['<path d="M12 21C5 15 2 11 2 7.500A5 5 0 0 1 12 6a5 5 0 0 1 10 1.500C22 11 19 15 12 21z"/>', '<path d="M12 1l2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500z"/>', '<path d="M12 2c6 5 6 13 0 20C6 15 6 7 12 2z"/>', '<circle cx="12" cy="12" r="7"/>'];
+const TINTS = ['#F06CA0', '#A77BDB', '#FFB38A', '#FFC94A', '#7FD3BC', '#FF9EC4'];
+const shape = () => `<svg viewBox="0 0 24 24" fill="${pick(TINTS)}" aria-hidden="true">${pick(SHAPES)}</svg>`;
+
+function confetti(n = 40) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div'); s.className = 'confetti'; s.innerHTML = shape();
+    const z = 14 + Math.random() * 20; s.style.width = s.style.height = z + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (2.2 + Math.random() * 2) + 's'; s.style.animationDelay = (Math.random() * .6) + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 5200);
+  }
+}
+(function bg() {
+  const b = $('#bg');
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('div'); d.className = 'floaty'; d.innerHTML = shape();
+    const z = 12 + Math.random() * 20; d.style.width = d.style.height = z + 'px'; d.style.opacity = .22 + Math.random() * .25;
+    d.style.left = (i * 5.6 + Math.random() * 4) + '%';
+    d.style.animationDuration = (16 + Math.random() * 18) + 's'; d.style.animationDelay = (-Math.random() * 30) + 's';
+    b.appendChild(d);
+  }
+})();
+function countUp(el, to, suffix = '') {
+  const t0 = performance.now(), dur = 900;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = AR(Math.round(to * e)) + suffix; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const growBars = () => requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('[data-w]').forEach(e => e.style.width = e.dataset.w + '%')));
+const totalStars = g => GAMES[g].stations.reduce((s, _, i) => s + starsOf(g, i), 0);
+
+/* =================== الشاشات =================== */
+GAMES.nasikha.art = bfly(); GAMES.nasikha.pills = ['كانَ', 'صارَ', 'أصبحَ', 'أمسى', 'ليسَ'];
+GAMES.mubtada.art = bigFlower; GAMES.mubtada.pills = ['مبتدأ', '+', 'خبر'];
+
+function home() {
+  window.scrollTo(0, 0);
+  const ids = ['nasikha', 'mubtada'];
+  const nSt = ids.reduce((s, g) => s + GAMES[g].stations.length, 0);
+  const nQ = ids.reduce((s, g) => s + GAMES[g].stations.reduce((a, st) => a + st.items.reduce((b, q) => b + (q.pairs ? q.pairs.length : 1), 0), 0), 0);
+  const got = ids.reduce((s, g) => s + totalStars(g), 0);
+  const card = id => {
+    const g = GAMES[id], tot = totalStars(id), max = g.stations.length * 3;
+    return `<button class="lesson ${g.cls}" data-g="${id}">
+      <span class="art">${g.art}</span>
+      <span class="tx"><span class="h">${g.title}</span><span class="sub">${g.sub}</span>
+        <span class="pills">${g.pills.map((p, i) => `<span style="animation-delay:${.3 + i * .1}s">${p}</span>`).join('')}</span>
+        <span class="lp"><span class="lbar"><i data-w="${tot / max * 100}"></i></span>${star(true)} ${AR(tot)} / ${AR(max)}</span>
+      </span></button>`;
+  };
+  app.innerHTML = `
+    <section class="hero">${scene()}<div class="fly">${bfly()}</div>
+      <h1>ألعاب نور يوسف</h1>
+      <p>أهلًا بكِ يا نور! اختاري درسَكِ وابدئي المغامرة</p>
+      <span class="tag">لغتي الجميلة • الصف الخامس</span>
+    </section>
+    <div class="facts">
+      <div class="fact"><b data-n="${nSt}">٠</b><small>محطّة لعب</small></div>
+      <div class="fact"><b data-n="${nQ}">٠</b><small>سؤالًا من المنهج</small></div>
+      <div class="fact"><b data-n="${got}">٠</b><small>نجمة جمعتِها</small></div>
+    </div>
+    <div class="lessons">${ids.map(card).join('')}</div>
+    <div class="foot">اجمعي النجومَ في كلِّ محطة لتحصلي على شهادةِ التفوّق</div>`;
+  app.querySelectorAll('.fact b').forEach(b => countUp(b, +b.dataset.n));
+  growBars();
+  app.querySelectorAll('.lesson').forEach(b => b.onclick = () => {
+    sTap(); const g = b.dataset.g; saved.seen = saved.seen || {};
+    if (saved.seen[g]) gameMap(g); else { saved.seen[g] = 1; save(); intro(g); }
+  });
+}
+
+/* ---------- بطاقة القاعدة (إنفوجرافيك تفاعلي) ---------- */
+const V = [
+  { v: 'كانَ', vf: 'كانَ', ism: 'الطَّقْسُ', k0: 'جَميلٌ', k1: 'جَميلًا', mean: 'حدوثِ الفعلِ في الزمنِ الماضي', ic: 'past' },
+  { v: 'صارَ', vf: 'صارَتِ', ism: 'الرِّياحُ', k0: 'شَديدَةٌ', k1: 'شَديدَةً', mean: 'التحوّلِ من حالٍ إلى حال', ic: 'change' },
+  { v: 'أَصْبَحَ', vf: 'أَصْبَحَ', ism: 'الجَوُّ', k0: 'غائِمٌ', k1: 'غائِمًا', mean: 'حدوثِ الفعلِ في الصباح', ic: 'sun' },
+  { v: 'أَمْسى', vf: 'أَمْسَتِ', ism: 'السَّماءُ', k0: 'صافِيَةٌ', k1: 'صافِيَةً', mean: 'حدوثِ الفعلِ في المساء', ic: 'moon' },
+  { v: 'لَيْسَ', vf: 'لَيْسَ', ism: 'الوَقْتُ', k0: 'مُناسِبٌ', k1: 'مُناسِبًا', mean: 'النفي', ic: 'no' },
+];
+const M = [
+  { m: 'الحَيُّ', k: 'هادِئٌ', t: 'مفردٌ مذكّر' }, { m: 'المَحَبَّةُ', k: 'عَميقَةٌ', t: 'مفردٌ مؤنّث' },
+  { m: 'التَّعاوُنُ', k: 'مُسْتَمِرٌّ', t: 'مفردٌ مذكّر' }, { m: 'الاحْتِرامُ', k: 'مُتَبادَلٌ', t: 'مفردٌ مذكّر' },
+];
+function intro(gid) { window.scrollTo(0, 0); gid === 'nasikha' ? introN() : introM(); $('#go').onclick = () => { sTap(); gameMap(gid); }; }
+
+function introN() {
+  let cur = 2, on = false;
+  app.innerHTML = `
+    <div class="gtitle"><h2>كيف تعملُ الأفعالُ الناسخة؟</h2><p>اضغطي على فعلٍ وشاهدي ماذا يفعلُ بالجملة</p></div>
+    <div class="card info">
+      <div class="vchips">${V.map((v, i) => `<button class="vchip" data-i="${i}" style="--c:${COLORS[i]}"><span class="vic">${ICO[v.ic]}</span><b>${v.v}</b></button>`).join('')}</div>
+      <div class="stage" id="stage">
+        <div class="blk verb"><b id="tv"></b><small>فعلٌ ناسخ</small></div>
+        <div class="blk ism"><b id="ti"></b><small id="li"></small></div>
+        <div class="blk khb" id="bk"><b id="tk"></b><small id="lk"></small></div>
+      </div>
+      <div class="meaning" id="mean"></div>
+      <div class="steps3">
+        <div style="background:var(--rose)">تدخلُ على الجملةِ الاسميّة</div>
+        <div style="background:var(--plum)">ترفعُ المبتدأَ ويُسمّى اسمَها</div>
+        <div style="background:var(--mint-d)">تنصبُ الخبرَ ويُسمّى خبرَها</div>
+      </div>
+    </div>
+    <div class="btns gap"><button class="big" id="go">هيّا نلعب ←</button></div>`;
+  const upd = () => {
+    const v = V[cur];
+    $('#tv').textContent = v.vf; $('#ti').textContent = v.ism;
+    $('#stage').classList.toggle('on', on);
+    $('#li').textContent = on ? `اسمُ ${v.v} مرفوع` : 'مبتدأ مرفوع';
+    $('#lk').textContent = on ? `خبرُ ${v.v} منصوب` : 'خبر مرفوع';
+    const bk = $('#bk'); bk.classList.remove('flip'); void bk.offsetWidth; bk.classList.add('flip');
+    setTimeout(() => { const t = $('#tk'); if (t) t.textContent = on ? v.k1 : v.k0; }, 230);
+    $('#mean').innerHTML = on
+      ? `<span class="vic" style="--c:${COLORS[cur]}">${ICO[v.ic]}</span><span><b>${v.v}</b> تدلُّ على ${v.mean}، وتغيّرت حركةُ الخبر من الضمّة إلى الفتحة</span>`
+      : 'جملةٌ اسميّة: مبتدأٌ وخبرٌ مرفوعان. اختاري فعلًا ناسخًا ليدخلَ عليها';
+    app.querySelectorAll('.vchip').forEach((c, i) => c.classList.toggle('sel', on && i === cur));
+  };
+  $('#tk').textContent = V[cur].k0; upd();
+  app.querySelectorAll('.vchip').forEach(c => c.onclick = () => {
+    const i = +c.dataset.i; if (on && i === cur) on = false; else { cur = i; on = true; }
+    on ? tone([659, 880], .1, 'triangle') : sTap(); upd();
+  });
+  setTimeout(() => { if ($('#stage') && !on) { on = true; upd(); } }, 1300);
+}
+
+function introM() {
+  let cur = 0, hide = false;
+  app.innerHTML = `
+    <div class="gtitle"><h2>ممَّ تتكوّنُ الجملةُ الاسميّة؟</h2><p>اضغطي على جملةٍ وشاهدي كيف يكتملُ المعنى</p></div>
+    <div class="card info">
+      <div class="schips">${M.map((s, i) => `<button class="schip" data-i="${i}">${s.m} ${s.k}</button>`).join('')}</div>
+      <div class="pz apart" id="pz">
+        <div class="pc m"><b id="pm"></b><small>مبتدأ • مرفوعٌ بالضمّة</small></div>
+        <div class="pc k"><b id="pk"></b><small>خبر • مرفوعٌ بالضمّة</small></div>
+      </div>
+      <div class="agree" id="agree"></div>
+      <button class="ghost" id="hide"></button>
+      <div class="rules">
+        <div class="rule" style="--c:var(--rose)"><i></i><span><b>المبتدأ</b>: الاسمُ المرفوعُ الذي تبدأُ به الجملة.</span></div>
+        <div class="rule" style="--c:var(--plum)"><i></i><span><b>الخبر</b>: الاسمُ المرفوعُ الذي نُخبرُ به عن المبتدأ، وبه يتمُّ المعنى.</span></div>
+        <div class="rule" style="--c:var(--gold)"><i></i><span>المبتدأُ والخبرُ يُرفعانِ <b>بالضمّةِ الظاهرة</b>.</span></div>
+        <div class="rule" style="--c:var(--mint-d)"><i></i><span>الخبرُ <b>يطابقُ</b> المبتدأَ في النوعِ والعدد.</span></div>
+      </div>
+    </div>
+    <div class="btns gap"><button class="big" id="go">هيّا نلعب ←</button></div>`;
+  const pz = $('#pz');
+  const upd = () => {
+    const s = M[cur];
+    $('#pm').textContent = s.m; $('#pk').textContent = s.k;
+    pz.classList.toggle('nok', hide);
+    $('#agree').innerHTML = hide ? `<span class="warn">«${s.m}» وحدَها لا تُفيدُ معنًى تامًّا</span>` : `<span>معنًى تامّ • يتطابقان: ${s.t}</span>`;
+    $('#hide').textContent = hide ? 'أعيدي الخبر' : 'ماذا لو حذفنا الخبر؟';
+    app.querySelectorAll('.schip').forEach((c, i) => c.classList.toggle('sel', i === cur));
+  };
+  const snap = () => { pz.classList.add('apart'); setTimeout(() => { if ($('#pz')) { pz.classList.remove('apart'); tone([784, 1047], .08, 'triangle'); } }, 380); };
+  upd(); setTimeout(() => $('#pz') && pz.classList.remove('apart'), 700);
+  app.querySelectorAll('.schip').forEach(c => c.onclick = () => { cur = +c.dataset.i; hide = false; upd(); snap(); });
+  $('#hide').onclick = () => { hide = !hide; hide ? sBad() : sTap(); upd(); };
+}
+
+/* ---------- خريطة المحطات ---------- */
+function gameMap(gid) {
+  window.scrollTo(0, 0);
+  const g = GAMES[gid], tot = totalStars(gid), max = g.stations.length * 3;
+  let cur = g.stations.findIndex((_, i) => !starsOf(gid, i));
+  app.innerHTML = `
+    <div class="gtitle"><h2>${g.title}</h2><p>${g.sub}</p></div>
+    <div class="maphead"><span>${star(true)} ${AR(tot)} / ${AR(max)}</span><span class="lbar"><i data-w="${tot / max * 100}"></i></span><button class="rulebtn" id="rule">القاعدة</button></div>
+    <div class="map" id="map"><svg class="trail" id="trail"></svg>${g.stations.map((s, i) => {
+      const st = starsOf(gid, i);
+      return `<button class="row ${i % 2 ? 'alt' : ''} ${st ? 'done' : ''} ${i === cur ? 'cur' : ''}" data-i="${i}" style="animation-delay:${i * .07}s">
+        <span class="node">${st ? ICO.check : AR(i + 1)}${i === cur ? bfly() : ''}</span>
+        <span class="lab"><span class="t">${s.title}</span><span class="s">${s.sub}</span><span class="stars">${stars3(st)}</span></span></button>`;
+    }).join('')}</div>`;
+  growBars(); drawTrail();
+  $('#rule').onclick = () => { sTap(); intro(gid); };
+  app.querySelectorAll('.row').forEach(b => b.onclick = () => { sTap(); startStation(gid, +b.dataset.i); });
+}
+function drawTrail() {
+  const map = $('#map'); if (!map) return;
+  const svg = $('#trail'), W = map.clientWidth, H = map.clientHeight;
+  const pts = [...map.querySelectorAll('.node')].map(n => { let x = n.offsetWidth / 2, y = n.offsetHeight / 2, e = n; while (e && e !== map) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y]; });
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2; d += ` C${x0} ${my} ${x1} ${my} ${x1} ${y1}`; }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<path class="tb" pathLength="1" d="${d}"/><path class="td" d="${d}"/>`;
+}
+let trailT; const onResize = () => { clearTimeout(trailT); trailT = setTimeout(drawTrail, 150); };
+window.addEventListener('resize', onResize);
+
+/* ---------- حالة المحطة ---------- */
+let S = null;
+function startStation(gid, si) {
+  const st = GAMES[gid].stations[si];
+  S = { gid, si, st, qi: 0, mistakes: 0, right: 0, items: st.type === 'match' ? st.items : st.items.slice() };
+  renderQ();
+}
+
+function frame(inner) {
+  const n = S.items.length, p = S.qi / n * 100;
+  return `<div class="sthead"><span class="pill">المحطة ${AR(S.si + 1)}</span>${S.st.title}</div>
+    <div class="prog"><div class="bar" style="--p:${p}"><i style="width:${p}%"></i>${bfly()}</div><div class="n">${AR(S.qi + 1)} / ${AR(n)}</div></div>
+    <div class="card" id="card">${inner}
+      <div class="explain" id="explain"></div>
+      <div class="nextwrap" id="next"><button class="big">${S.qi + 1 < n ? 'التالي ←' : 'النتيجة'}</button></div>
+    </div>`;
+}
+function setProg(f) { const b = $('.bar'); if (!b) return; b.style.setProperty('--p', f * 100); b.querySelector('i').style.width = f * 100 + '%'; }
+
+function renderQ() {
+  window.scrollTo(0, 0);
+  const q = S.items[S.qi], t = S.st.type;
+  if (t === 'mcq') return renderMCQ(q);
+  if (t === 'tap') return renderTap(q);
+  if (t === 'order') return renderOrder(q);
+  if (t === 'match') return renderMatch(q);
+}
+
+function finishQ(ok, why) {
+  if (ok) { S.right++; sGood(); toast(pick(GOOD), true); if (Math.random() < .5) confetti(14); }
+  const ex = $('#explain');
+  if (why) { ex.innerHTML = (ok ? '💡 ' : '🌼 الإجابة الصحيحة: ') + why; ex.classList.add('show'); }
+  const nx = $('#next'); nx.classList.add('show');
+  nx.querySelector('button').onclick = () => { sTap(); S.qi++; S.qi < S.items.length ? renderQ() : stationEnd(); };
+  setProg((S.qi + 1) / S.items.length);
+}
+function wrong(el) { S.mistakes++; sBad(); toast(pick(BAD), false); if (el) shake(el); }
+
+/* ---------- اختيار من متعدد ---------- */
+function fmt(text, fill) {
+  return esc(text).replace(/\{([^}]*)\}/, (_, x) =>
+    fill != null ? `<span class="target filled">${esc(fill)}</span>` : x ? `<span class="target">${x}</span>` : `<span class="target blank"></span>`);
+}
+function renderMCQ(q) {
+  const st = S.st, isIdx = typeof q.ans === 'number';
+  const correct = isIdx ? q.opts[q.ans] : q.ans;
+  const opts = st.keep ? q.opts : shuffle(q.opts);
+  const ask = st.ask || (st.type === 'mcq' && st.one && /\{/.test(q.text) ? 'ما إعرابُ الكلمة التي تحتها خطّ؟' : '');
+  app.innerHTML = frame(`
+    ${ask ? `<div class="ask">${ask}</div>` : ''}
+    <div class="sentence" id="sent">${fmt(q.text)}</div>
+    ${q.note ? `<div class="note">${q.note}</div>` : ''}
+    <div class="opts ${st.one || st.keep ? 'one' : ''}">${opts.map(o => `<button class="opt">${esc(o)}</button>`).join('')}</div>`);
+  let tries = 0;
+  const btns = [...app.querySelectorAll('.opt')];
+  const isBlank = /\{\}/.test(q.text);
+  btns.forEach(b => b.onclick = () => {
+    if (b.textContent === correct) {
+      b.classList.add('ok'); btns.forEach(x => x.disabled = true);
+      if (isBlank || (!isIdx && /\{/.test(q.text))) $('#sent').innerHTML = fmt(q.text, correct);
+      finishQ(true, q.why || (st.one && /\{/.test(q.text) ? 'إعرابٌ صحيح كالأميرات 👑' : ''));
+    } else {
+      b.classList.add('no'); b.disabled = true; tries++; wrong(b);
+      if (tries >= 2 || btns.filter(x => !x.disabled).length === 1) {
+        const c = btns.find(x => x.textContent === correct); c.classList.add('ok');
+        btns.forEach(x => x.disabled = true);
+        if (isBlank || (!isIdx && /\{/.test(q.text))) $('#sent').innerHTML = fmt(q.text, correct);
+        finishQ(false, q.why || ('<b>' + esc(correct) + '</b>'));
+      }
+    }
+  });
+}
+
+/* ---------- اضغطي على الكلمة ---------- */
+const STEPCOL = ['#E2558B', '#7B3F8C', '#3FA88C'];
+function renderTap(q) {
+  app.innerHTML = frame(`
+    <div class="tapask" id="tapask"></div>
+    <div class="words" id="words">${q.words.map((w, i) => w === '.' ? '' : `<button class="w" data-i="${i}">${w}</button>`).join('')}</div>`);
+  let s = 0, tries = 0;
+  const ask = () => { const [lbl] = q.steps[s]; $('#tapask').innerHTML = `اضغطي على: <span class="chip" style="background:${STEPCOL[s]}">${lbl}</span>`; };
+  const mark = (el, k) => { el.classList.add('done'); el.insertAdjacentHTML('beforeend', `<span class="lbl" style="background:${STEPCOL[k]}">${q.steps[k][0]}</span>`); };
+  const advance = (ok) => {
+    s++; tries = 0;
+    if (s >= q.steps.length) {
+      $('#tapask').innerHTML = ok ? 'أحسنتِ! عرفتِ أركانَ الجملة 🌟' : 'تأمّلي الأركانَ جيّدًا 🌼';
+      finishQ(ok, '');
+    } else ask();
+  };
+  let allOk = true;
+  ask();
+  app.querySelectorAll('button.w').forEach(b => b.onclick = () => {
+    if (s >= q.steps.length || b.classList.contains('done')) return;
+    if (+b.dataset.i === q.steps[s][1]) { sTap(); mark(b, s); advance(allOk); }
+    else {
+      tries++; allOk = false; wrong(b);
+      if (tries >= 2) { const c = app.querySelector(`button.w[data-i="${q.steps[s][1]}"]`); mark(c, s); advance(false); }
+    }
+  });
+}
+
+/* ---------- رتّبي الجملة ---------- */
+function renderOrder(q) {
+  app.innerHTML = frame(`
+    <div class="ask">حوّلي إلى جملةٍ اسميّةٍ كما في المثال</div>
+    <div class="note">مثال: إخلاصُ المواطنِ ← المواطنُ مُخلِصٌ</div>
+    <div class="from"><span>${q.from}</span></div>
+    <div class="arrow">⬇</div>
+    <div class="slots" id="slots"></div>
+    <div class="pool" id="pool">${shuffle(q.ans.concat(q.extra || [])).map(w => `<button class="tile">${w}</button>`).join('')}</div>`);
+  const slots = $('#slots'), pool = $('#pool');
+  let tries = 0, done = false;
+  const check = () => {
+    const got = [...slots.children].map(x => x.textContent);
+    if (got.length < q.ans.length) return;
+    if (got.join(' ') === q.ans.join(' ')) {
+      done = true; slots.classList.add('ok'); [...pool.children].forEach(x => x.style.visibility = 'hidden');
+      finishQ(true, `<b>${q.ans.join(' ')}.</b> المبتدأُ والخبرُ مرفوعان ومتطابقان 💖`);
+    } else {
+      tries++; wrong(slots);
+      setTimeout(() => {
+        [...slots.children].forEach(x => pool.appendChild(x));
+        if (tries >= 2) {
+          done = true; q.ans.forEach(w => { const t = [...pool.children].find(x => x.textContent === w); slots.appendChild(t); });
+          slots.classList.add('ok'); [...pool.children].forEach(x => x.style.visibility = 'hidden');
+          finishQ(false, `<b>${q.ans.join(' ')}.</b>`);
+        }
+      }, 450);
+    }
+  };
+  app.querySelector('#card').addEventListener('click', e => {
+    const t = e.target.closest('.tile'); if (!t || done) return;
+    sTap(); (t.parentElement === pool ? slots : pool).appendChild(t); check();
+  });
+}
+
+/* ---------- التوصيل ---------- */
+function renderMatch(q) {
+  const left = shuffle(q.pairs.map(p => p[0])), right = shuffle(q.pairs.map(p => p[1]));
+  app.innerHTML = frame(`
+    <div class="ask">اضغطي على الفعل ثمّ على معناه</div>
+    <div class="match">
+      <div class="mcol v">${left.map(w => `<button class="mi" data-k="${esc(w)}">${w}</button>`).join('')}</div>
+      <div class="mcol m">${right.map(w => `<button class="mi" data-m="${esc(w)}">${w}</button>`).join('')}</div>
+    </div>`);
+  let sel = null, n = 0, errs = 0;
+  const map = Object.fromEntries(q.pairs);
+  app.querySelectorAll('.mcol.v .mi').forEach(b => b.onclick = () => {
+    if (b.classList.contains('lock')) return; sTap();
+    app.querySelectorAll('.mcol.v .mi').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b;
+  });
+  app.querySelectorAll('.mcol.m .mi').forEach(b => b.onclick = () => {
+    if (b.classList.contains('lock')) return;
+    if (!sel) { shake(b); toast('اختاري الفعلَ أولًا 🦋', false); return; }
+    if (map[sel.dataset.k] === b.dataset.m) {
+      const c = COLORS[n % COLORS.length];
+      [sel, b].forEach(x => { x.classList.remove('sel'); x.classList.add('lock'); x.style.background = c; });
+      sel = null; n++; sGood();
+      if (n === q.pairs.length) { S.acc = n / (n + errs); finishQ(true, 'كانَ للماضي، صارَ للتحوّل، أصبحَ للصباح، أمسى للمساء، ليسَ للنفي'); }
+    } else { errs++; wrong(b); }
+  });
+}
+
+/* ---------- نهاية المحطة ---------- */
+function stationEnd() {
+  window.scrollTo(0, 0);
+  const n = S.items.length, m = S.mistakes;
+  const acc = Math.round((S.acc != null ? S.acc : S.right / n) * 100);
+  const stars = m === 0 ? 3 : m <= Math.ceil(n / 2) ? 2 : 1;
+  saved[S.gid] = saved[S.gid] || {};
+  saved[S.gid][S.si] = Math.max(stars, saved[S.gid][S.si] || 0); save();
+  const g = GAMES[S.gid], last = S.si === g.stations.length - 1;
+  const allDone = g.stations.every((_, i) => starsOf(S.gid, i) > 0);
+  const msg = stars === 3 ? 'أداءٌ مثاليّ يا نور!' : stars === 2 ? 'رائعٌ جدًّا يا نور!' : 'أحسنتِ المحاولة يا نور';
+  sWin(); confetti(stars * 18);
+  app.innerHTML = `<div class="card end">
+    <div class="e-stars">${[0, 1, 2].map(i => `<span style="animation-delay:${.3 + i * .25}s">${star(i < stars)}</span>`).join('')}</div>
+    <div class="ring"><svg viewBox="0 0 120 120"><circle class="rbg" cx="60" cy="60" r="52"/><circle class="rfg" id="rfg" cx="60" cy="60" r="52"/></svg>
+      <div class="rnum"><b id="pct">٠٪</b><small>دقّةُ الإجابات</small></div></div>
+    <h2>${msg}</h2>
+    <p>أنهيتِ محطةَ «${S.st.title}»</p>
+    <div class="stats">
+      <div><b>${AR(S.right)} / ${AR(n)}</b><small>صحيحة من أوّل مرّة</small></div>
+      <div><b>${AR(m)}</b><small>محاولات خاطئة</small></div>
+      <div><b>${AR(stars)} / ٣</b><small>نجوم المحطة</small></div>
+    </div>
+    <div class="btns">
+      ${!last ? `<button class="big" id="nextSt">المحطة التالية ←</button>` : allDone ? `<button class="big" id="cert">شهادتي</button>` : ''}
+      <button class="big soft" id="again">إعادة</button>
+      <button class="big soft" id="map">المحطات</button>
+    </div></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { $('#rfg').style.strokeDashoffset = 326.7 * (1 - acc / 100); }));
+  setTimeout(() => $('#pct') && countUp($('#pct'), acc, '٪'), 500);
+  const gid = S.gid, si = S.si;
+  if ($('#nextSt')) $('#nextSt').onclick = () => { sTap(); startStation(gid, si + 1); };
+  if ($('#cert')) $('#cert').onclick = () => certificate(gid);
+  $('#again').onclick = () => { sTap(); startStation(gid, si); };
+  $('#map').onclick = () => { sTap(); gameMap(gid); };
+}
+
+function certificate(gid) {
+  window.scrollTo(0, 0);
+  const g = GAMES[gid], tot = totalStars(gid);
+  sWin(); confetti(70);
+  app.innerHTML = `<div class="cert">
+    <div class="cbf a">${bfly()}</div><div class="cbf b">${bfly()}</div>
+    <svg class="medal" viewBox="0 0 100 120" aria-hidden="true"><path d="M30 60L18 114l20-12 10 16 6-52z" fill="#A77BDB"/><path d="M70 60l12 54-20-12-10 16-6-52z" fill="#7B3F8C"/><circle cx="50" cy="44" r="38" fill="#FFC94A"/><circle cx="50" cy="44" r="29" fill="#FFDD7A"/><path d="M50 22l6.500 14 15.500 1.700-11.600 10.500 3.200 15.300L50 55.800 36.400 63.500l3.200-15.300L28 37.700 43.500 36z" fill="#E2558B"/></svg>
+    <h2>شهادةُ تفوّق</h2>
+    <p>تُمنَحُ هذه الشهادةُ للطالبةِ المتميّزة</p>
+    <div class="name">نور يوسف</div>
+    <p>لإتمامِها جميعَ محطاتِ درسِ <b>${g.title}</b> بنجاحٍ وتميّز</p>
+    <div class="cstars">${star(true)} ${AR(tot)} / ${AR(g.stations.length * 3)}</div>
+    <p style="color:var(--rose-d)">فخورون بكِ يا نور، استمرّي في التألّق!</p>
+    <div class="btns" style="margin-top:14px">
+      <button class="big" id="h">الرئيسية</button>
+      <button class="big soft" id="m">المحطات</button>
+    </div></div>`;
+  $('#h').onclick = home; $('#m').onclick = () => gameMap(gid);
+}
+
+$('#homeBtn').innerHTML = ICO.home; $('#soundBtn').innerHTML = ICO.snd;
+$('#brand').insertAdjacentHTML('afterbegin', bfly());
+home();
+</script>
+</body>
+</html>
